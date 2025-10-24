@@ -1,0 +1,140 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h4>Add New User</h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="myform" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="firstName" class="form-label">First Name:</label>
+              <input 
+                id="firstName" 
+                type="text" 
+                class="form-control"
+                formControlName="firstName"
+                placeholder="Enter first name"
+              />
+              <div *ngIf="firstName?.invalid && firstName?.touched" class="text-danger">
+                <small *ngIf="firstName?.errors?.['required']">First name is required</small>
+                <small *ngIf="firstName?.errors?.['minlength']">
+                  First name should be at least {{ firstName.errors?.['minlength']?.requiredLength }} characters
+                  (you entered {{ firstName.errors?.['minlength']?.actualLength }})
+                </small>
+                <small *ngIf="firstName?.errors?.['maxlength']">
+                  First name should be at most {{ firstName.errors?.['maxlength']?.requiredLength }} characters
+                  (you entered {{ firstName.errors?.['maxlength']?.actualLength }})
+                </small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="lastName" class="form-label">Last Name:</label>
+              <input 
+                id="lastName" 
+                type="text" 
+                class="form-control"
+                formControlName="lastName"
+                placeholder="Enter last name"
+              />
+              <div *ngIf="lastName?.invalid && lastName?.touched" class="text-danger">
+                <small *ngIf="lastName?.errors?.['required']">Last name is required</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email:</label>
+              <input 
+                id="email" 
+                type="email" 
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter email address"
+              />
+              <div *ngIf="email?.invalid && email?.touched" class="text-danger">
+                <small *ngIf="email?.errors?.['required']">Email is required</small>
+                <small *ngIf="email?.errors?.['email']">Please enter a valid email address</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="imageUrl" class="form-label">Image URL:</label>
+              <input 
+                id="imageUrl" 
+                type="url" 
+                class="form-control"
+                formControlName="imageUrl"
+                placeholder="Enter image URL"
+              />
+              <div *ngIf="imageUrl?.invalid && imageUrl?.touched" class="text-danger">
+                <small *ngIf="imageUrl?.errors?.['required']">Image URL is required</small>
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="myform.invalid"
+              >
+                Save User
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h4>Saved Users</h4>
+        </div>
+        <div class="card-body">
+          <div *ngIf="savedUsers.length === 0" class="text-center text-muted">
+            <p>No users saved yet. Add a user using the form on the left.</p>
+          </div>
+          
+          <div *ngIf="savedUsers.length > 0" class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of savedUsers">
+                  <td>{{ user.id }}</td>
+                  <td>
+                    <img 
+                      [src]="user.imageUrl" 
+                      [alt]="user.firstName + ' ' + user.lastName"
+                      class="rounded-circle"
+                      style="width: 40px; height: 40px; object-fit: cover;"
+                      onerror="this.src='https://via.placeholder.com/40x40?text=No+Image'"
+                    />
+                  </td>
+                  <td>{{ user.firstName }} {{ user.lastName }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>
+                    <button 
+                      class="btn btn-sm btn-danger"
+                      (click)="deleteUser(user.id)"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

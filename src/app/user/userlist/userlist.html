@@ -1,0 +1,32 @@
+<!-- {{ userdata | json }} -->
+<!-- {{ dob | date }}
+<br />
+{{ dob | date : 'fullDate' }}
+<br />
+{{ dob | date : 'longDate' }}
+<br />
+{{ dob | date : 'dd-MM-yyyy' }}
+<br />
+{{ dob | date : 'dd/MM/yyyy' }}
+<br />
+{{ dob | date : 'shortTime' }} -->
+<p>
+  {{ 5000 | currency : 'EGP' : 'symbol' : '1.2-2' }}
+</p>
+<p>
+  {{ 5000 | currency : 'USD' }}
+</p>
+<p>{{ str }}...</p>
+<p>{{ str | slice : 0 : 50 }}</p>
+<p>{{ str | uppercase }}</p>
+<p>{{ str | lowercase }}</p>
+<p>{{ str | titlecase }}</p>
+
+<p>{{ 0.3365 | percent }}</p>
+<p>{{ 55 | number : '1.0-2' }}</p>
+<p>{{ str | txtslice : 50 }}</p>
+<div class="row">
+  @for( user of userdata|async;track user.id;) {
+  <app-usercard [userInput]="user" class="col-md-4" (onUserClick)="getUserData($event)" />
+  }
+</div>

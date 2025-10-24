@@ -1,0 +1,22 @@
+<div class="card" class="col-md-12">
+  <img
+    [src]="userInput().avatar"
+    class="card-img-top"
+    alt="..."
+    (click)="userclicked(userInput())"
+  />
+  <div class="card-body">
+    <h5 class="card-title">{{ userInput().fname }} {{ userInput().lname }}</h5>
+    <p class="card-text" appColors>
+      {{ userInput().username }}
+    </p>
+    <input type="button" value="select user" (click)="addToSelectedUser(userInput())" />
+    <a [routerLink]="['/userdtl', userInput().id]" class="btn btn-primary">Go to dtl</a>
+    <input
+      type="button"
+      value="go to dtl by code"
+      (click)="goToUserdtl(userInput().id)"
+      class="btn btn-dark"
+    />
+  </div>
+</div>

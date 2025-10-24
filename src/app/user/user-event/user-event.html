@@ -1,0 +1,25 @@
+<input type="button" value="click" (click)="printstr()" />
+<input type="text" (input)="printstr()" />
+<div>
+  <input type="text" #user (keydown.enter)="printData(user.value)" />
+  <input type="button" value="add" (click)="printData(user.value)" />
+  <p>{{ user.value }}</p>
+</div>
+<div>
+  <input type="text" (input)="printData2($event.target.value)" />
+</div>
+<div>
+  <label for="user">User:</label>
+  <input type="text" #userData />
+  <input type="button" value="add User" (click)="addUser(userData.value); userData.value = ''" />
+  @for (User of userArray; track $index) {
+  <p class="text-bg-dark">{{ User }}</p>
+  <input type="button" value="remove" (click)="removeUser($index)" />
+  }
+</div>
+<div>
+  <p>Count: {{ count() }}</p>
+  <input type="button" value="Increment +" (click)="increment()" />
+  <input type="button" value="Decrement - " (click)="decrement()" />
+  <input type="button" value="Start Signal" (click)="useSignal()" />
+</div>

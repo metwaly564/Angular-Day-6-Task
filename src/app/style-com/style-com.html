@@ -1,0 +1,27 @@
+<img [src]="is_male ? imgsrc_m : imgsrc_f" alt="" />
+<input type="button" value="Toggle" (click)="is_male = !is_male" />
+
+<input type="text" [value]="is_male" [disabled]="is_male" />
+<div [hidden]="is_male">
+  Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere, ipsa repellendus ratione alias
+  nihil explicabo accusamus similique autem inventore vitae voluptas blanditiis voluptate illum
+  quos? Quaerat ipsa accusamus fugiat consectetur.
+</div>
+<!-- <app-inline-com></app-inline-com> -->
+<p [style.color]="is_male ? 'red' : 'blue'" [style.fontSize.px]="20">new text from html</p>
+<p [style]="pstyle">
+  Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam qui optio, maiores alias itaque
+  eum rerum beatae cum at praesentium officiis facilis error, aperiam veritatis velit pariatur dicta
+  provident necessitatibus?
+</p>
+<p
+  [style]="{
+    color: is_male ? 'blue' : 'red',
+    'font-size': is_male ? '30px' : '20px',
+    'background-color': is_male ? 'lightblue' : 'lightpink'
+  }"
+>
+  any test
+</p>
+<p [class]="is_male ? 'text-info' : 'text-danger'">class text</p>
+<p [class]="['border', is_male ? 'border-info' : 'border-danger', 'border-3']">new text</p>

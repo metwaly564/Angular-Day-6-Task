@@ -1,0 +1,8 @@
+<p>userdtl works!</p>
+{{ userId }}
+@if(userdata) {
+<!-- {{ userdata.user | json }} -->
+<img [src]="userdata.avatar" alt="" />
+<p>{{ userdata.fname }} -{{ userdata.lname }}</p>
+}
+<!-- {{ userdata.user | json }} -->

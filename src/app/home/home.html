@@ -1,0 +1,33 @@
+<p>home works!</p>
+@if(isAdmin){
+<p class="text-bg-success">you are admin</p>
+}@else {
+<p class="text-bg-danger">you are not admin</p>
+}
+<ul>
+  @for (m of months; track $index;let f=$first,l=$last,c=$count,o=$odd,e=$even) { @if(f){
+  <li>First Month: {{ m }}</li>
+  } @if(o){
+  <li class="text-bg-warning">Odd Month: {{ m }}</li>
+  }@else {
+  <li class="text-bg-secondary">Even Month: {{ m }}</li>
+  }
+  <!-- <li>{{ $index }}-{{ m }}</li> -->
+  @if(l){
+  <li class="text-bg-info">
+    Last Month: {{ m }}
+    <p>count: {{ c }}</p>
+  </li>
+  } }
+</ul>
+@for (person of people; track $index) { @switch (person.country) { @case ("USA"){
+<div class="text-bg-danger">{{ person.name }} - {{ person.age }} - {{ person.country }}</div>
+
+} @case ("UK") {
+<div class="text-bg-info">{{ person.name }} - {{ person.age }} - {{ person.country }}</div>
+} @default (){
+<div class="text-bg-success">{{ person.name }} - {{ person.age }} - {{ person.country }}</div>
+} }}
+<div class="border border-3 border-black">
+  <router-outlet></router-outlet>
+</div>
